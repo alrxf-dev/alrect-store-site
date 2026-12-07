@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alrect Store — Produk Digital & Jasa Teknis</title>
+<meta name="description" content="Alrect Store: bot WhatsApp custom, panel bot, jasa install, dan produk digital. Dikerjakan langsung, bukan reseller.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#F8FAFC; --surface:#FFFFFF; --border:#E2E8F0;
+  --ink:#0F172A; --muted:#475569;
+  --brand:#0F766E; --brand-dark:#0C5D57; --brand-soft:#F0F7F5;
+  --r-s:6px; --r-m:8px; --r-lg:12px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --disp:"Cabinet Grotesk","Inter",sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1104px;margin:0 auto;padding:0 var(--s5)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--r-s)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:var(--s3);top:var(--s3);background:var(--brand);color:#fff;padding:var(--s2) var(--s4);z-index:50}
+
+header{position:sticky;top:0;background:var(--page);border-bottom:1px solid var(--border);z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.wordmark{font-family:var(--disp);font-weight:700;font-size:19px;text-decoration:none}
+.wordmark small{font-weight:400;color:var(--muted);font-size:13px;margin-left:var(--s2)}
+nav ul{display:flex;gap:var(--s6);list-style:none}
+nav a{text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);transition:color 150ms var(--ease)}
+nav a:hover{color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s8);padding:var(--s9) 0 var(--s8);align-items:start}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(36px,5vw,54px);line-height:1.1;letter-spacing:-.01em}
+.hero .lede{margin-top:var(--s5);color:var(--muted);font-size:18px;max-width:56ch}
+.hero .actions{margin-top:var(--s6);display:flex;gap:var(--s4);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);font-weight:500;font-size:15px;padding:12px 20px;border-radius:var(--r-m);text-decoration:none;border:1px solid transparent;transition:background 150ms var(--ease),border-color 150ms var(--ease)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-secondary{border-color:var(--border);background:var(--surface)}
+.btn-secondary:hover{border-color:var(--muted)}
+.trust{margin-top:var(--s6);display:grid;gap:var(--s3)}
+.trust li{list-style:none;display:flex;gap:var(--s3);align-items:baseline;font-size:14px;color:var(--muted)}
+.trust b{color:var(--ink);font-weight:500}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s5);height:100%}
+.panel h2{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s4)}
+.panel dl{display:grid;gap:var(--s3)}
+.panel .dr{display:flex;justify-content:space-between;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--border);font-size:14px}
+.panel .dr:last-child{border-bottom:none;padding-bottom:0}
+.panel dt{color:var(--muted)}
+.panel dd{font-weight:500;text-align:right}
+.panel .ok{color:var(--brand)}
+
+section{border-top:1px solid var(--border);padding:var(--s8) 0}
+.section-label{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:var(--s5)}
+.sec-title{font-family:var(--disp);font-weight:700;font-size:clamp(24px,3.2vw,34px);line-height:1.2;max-width:26ch;margin-bottom:var(--s6)}
+
+/* layanan: tabel harga edisional, bukan kartu grid */
+.svc{width:100%;border-collapse:collapse;font-size:15px}
+.svc th{text-align:left;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:var(--s3) var(--s4);border-bottom:2px solid var(--ink)}
+.svc td{padding:var(--s4);border-bottom:1px solid var(--border);vertical-align:top}
+.svc td:first-child{font-weight:500}
+.svc .d{color:var(--muted);font-size:14px}
+.svc .p{white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+.svc-note{margin-top:var(--s4);font-size:13px;color:var(--muted);max-width:64ch}
+
+/* alur kerja */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);counter-reset:f}
+.step{counter-increment:f;border-top:2px solid var(--ink);padding-top:var(--s4)}
+.step::before{content:counter(f,decimal-leading-zero);font-size:13px;font-weight:500;color:var(--brand);font-variant-numeric:tabular-nums;display:block;margin-bottom:var(--s2)}
+.step h3{font-size:15px;font-weight:500;margin-bottom:var(--s1)}
+.step p{color:var(--muted);font-size:14px}
+
+/* jaminan band */
+.promise{background:var(--brand-soft);border-block:1px solid var(--border)}
+.promise-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:var(--s8);align-items:center;padding:var(--s8) 0}
+.promise h2{font-family:var(--disp);font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.25}
+.promise ul{list-style:none;display:grid;gap:var(--s4)}
+.promise li{display:grid;grid-template-columns:40px 1fr;gap:var(--s4)}
+.promise li::before{content:"→";color:var(--brand);font-weight:500}
+.promise h3{font-size:15px;font-weight:500;margin-bottom:2px}
+.promise p{color:var(--muted);font-size:14px}
+
+/* FAQ */
+.faq{display:grid;gap:0;max-width:768px}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{cursor:pointer;font-weight:500;padding:var(--s4) 0;list-style:none;display:flex;justify-content:space-between;gap:var(--s4);transition:color 150ms var(--ease)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-weight:500}
+.faq details[open] summary::after{content:"−"}
+.faq summary:hover{color:var(--brand-dark)}
+.faq p{color:var(--muted);font-size:15px;padding:0 0 var(--s4);max-width:60ch}
+
+/* kontak */
+.contact{padding:var(--s9) 0;text-align:center;border-top:none}
+.contact h2{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.2}
+.contact p{margin:var(--s4) auto var(--s6);color:var(--muted);max-width:52ch}
+.wa-btn{display:inline-flex;align-items:center;gap:var(--s2);background:#1FA855;color:#fff;font-weight:500;font-size:15px;padding:14px 26px;border-radius:var(--r-m);text-decoration:none;transition:background 150ms var(--ease)}
+.wa-btn:hover{background:#178a45}
+.wa-btn svg{width:20px;height:20px;fill:currentColor}
+.alt{display:block;margin-top:var(--s4);font-size:14px;color:var(--muted)}
+.alt a{text-decoration:underline;text-underline-offset:3px}
+
+footer{border-top:1px solid var(--border);padding:var(--s5) 0;font-size:13px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:var(--s6);padding:var(--s8) 0 var(--s7)}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promise-grid{grid-template-columns:1fr;gap:var(--s5)}
+  nav ul{display:none}
+}
+@media (max-width:560px){
+  .flow{grid-template-columns:1fr}
+  .svc th:nth-child(3),.svc td:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#layanan">Lewati ke layanan</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="/">Alrect Store <small>— Lightvela</small></a>
+    <nav aria-label="Navigasi utama">
+      <ul>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#alur">Alur Kerja</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Produk digital &amp; jasa teknis, dikerjakan langsung sama pemiliknya.</h1>
+      <p class="lede">Alrect Store bukan reseller. Bot WhatsApp, panel, dan produk digital yang dijual di sini dibangun dan dirawat sendiri — jadi yang jawab chat-mu adalah orang yang ngerti kodenya.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#layanan">Lihat layanan</a>
+        <a class="btn btn-secondary" href="#kontak">Tanya dulu</a>
+      </div>
+      <ul class="trust">
+        <li><b>Garansi perbaikan</b> — bug dari pengerjaan diperbaiki ulang tanpa biaya tambahan</li>
+        <li><b>Transparan</b> — scope, harga, dan batasan disepakati sebelum mulai</li>
+        <li><b>Langsung</b> — komunikasi via WhatsApp, tanpa perantara</li>
+      </ul>
+    </div>
+    <aside class="panel" aria-label="Status toko">
+      <h2>Status toko</h2>
+      <dl>
+        <div class="dr"><dt>Open for order</dt><dd class="ok">Ya</dd></div>
+        <div class="dr"><dt>Layanan aktif</dt><dd>Bot, panel, jasa install</dd></div>
+        <div class="dr"><dt>Response time</dt><dd>Umumnya di hari yang sama</dd></div>
+        <div class="dr"><dt>Komunikasi</dt><dd>WhatsApp / GitHub</dd></div>
+        <div class="dr"><dt>Brand</dt><dd>Lightvela</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section id="layanan" class="wrap">
+    <p class="section-label">Layanan &amp; produk</p>
+    <h2 class="sec-title">Harga final ditentukan per scope — nggak ada biaya tersembunyi.</h2>
+    <table class="svc">
+      <thead><tr><th scope="col">Layanan</th><th scope="col">Isi</th><th scope="col">Harga</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Bot WhatsApp Custom</td>
+          <td class="d">Bot dengan fitur sesuai permintaan: menu, automasi, integrasi API, handler per-perintah.</td>
+          <td class="p">Quote per fitur</td>
+        </tr>
+        <tr>
+          <td>Panel &amp; Hosting Bot</td>
+          <td class="d">Setup panel dan hosting bot, termasuk konfigurasi awal dan briefing pemeliharaan.</td>
+          <td class="p">Quote per kebutuhan</td>
+        </tr>
+        <tr>
+          <td>Jasa Install &amp; Setup</td>
+          <td class="d">Deploy script/bot ke server atau perangkatmu, sampai jalan — bukan cuma kirim file.</td>
+          <td class="p">Flat per item</td>
+        </tr>
+        <tr>
+          <td>Website &amp; Landing Page</td>
+          <td class="d">Website statis cepat dan rapi, terdeploy dengan domain — seperti situs ini.</td>
+          <td class="p">Quote per halaman</td>
+        </tr>
+        <tr>
+          <td>Security Audit</td>
+          <td class="d">Review keamanan kode &amp; konfigurasi, laporan temuan berbasis bukti, rekomendasi perbaikan.</td>
+          <td class="p">Quote per scope</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="svc-note">Semua order mulai dari kesepakatan scope tertulis di chat: apa yang dikerjakan, apa yang tidak, berapa lama. Nggak ada kerjaan "nanti aja dipikirin".</p>
+  </section>
+
+  <section id="alur" class="wrap">
+    <p class="section-label">Alur kerja</p>
+    <h2 class="sec-title">Empat langkah, tanpa drama.</h2>
+    <div class="flow">
+      <div class="step"><h3>Chat awal</h3><p>Describepkan kebutuhan. Kalau belum jelas, dibantu dirumusin dulu.</p></div>
+      <div class="step"><h3>Scope &amp; harga</h3><p>Kesepakatan tertulis: fitur, batasan, tenggat, harga final.</p></div>
+      <div class="step"><h3>Pengerjaan</h3><p>Progress dikabarkan — bukan hilang terus muncul pas jadi.</p></div>
+      <div class="step"><h3>Serah terima</h3><p>Hasil + cara pakai + garansi perbaikan untuk bug dari pengerjaan.</p></div>
+    </div>
+  </section>
+
+  <section class="promise">
+    <div class="wrap promise-grid">
+      <h2>Kenapa order di sini beda dari beli di marketplace.</h2>
+      <ul>
+        <li><div><h3>Bicara sama pembuatnya</h3><p>Nggak ada rantai reseller. Yang balas chat-mu orang yang nulis kodenya.</p></div></li>
+        <li><div><h3>Kode punya kamu</h3><p>Hasil kerja diserahkan lengkap — kamu bisa baca, ubah, atau pindahin hosting kapan aja.</p></div></li>
+        <li><div><h3>Nggak jual yang nggak bisa</h3><p>Request di luar kemampuan ditolak terus terang, bukan diambil terus dibingungkan.</p></div></li>
+        <li><div><h3>Portofolio terbuka</h3><p>Karya publik bisa dilihat di GitHub — bukan cuma screenshot.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap">
+    <p class="section-label">FAQ</p>
+    <h2 class="sec-title">Pertanyaan yang paling sering masuk.</h2>
+    <div class="faq">
+      <details>
+        <summary>Gimana cara order?</summary>
+        <p>Chat WhatsApp yang ada di bawah, jelaskan kebutuhan. Dari situ dibantu dirapikan jadi scope, terus kasih quote dan mulai setelah kesepakatan.</p>
+      </details>
+      <details>
+        <summary>Pembayaran gimana?</summary>
+        <p>Disepakati di chat per project — biasanya sebagian di depan, sisanya setelah serah terima. Detail dibahas langsung.</p>
+      </details>
+      <details>
+        <summary>Ada garansi?</summary>
+        <p>Ada. Bug yang muncul dari pengerjaan diperbaiki ulang tanpa biaya. Perubahan fitur baru di luar scope dihitung terpisah.</p>
+      </details>
+      <details>
+        <summary>Bisa lihat contoh hasil?</summary>
+        <p>Bisa. Portofolio publik ada di GitHub, dan beberapa project live bisa dites langsung — tanya aja link-nya.</p>
+      </details>
+      <details>
+        <summary>Kok harganya nggak ditulis angka?</summary>
+        <p>Karena tiap permintaan beda beratnya. Nulis angka flat berarti lu bisa bayar sama kayak yang butuh lima kali lebih banyak — nggak adil buat dua-duanya. Quote diberikan setelah scope jelas, dan nggak berubah di tengah jalan.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="kontak" class="wrap contact">
+    <h2>Mulai dari satu pesan.</h2>
+    <p>Ceritakan kebutuhanmu — dibantu dirumusin kalau masih kasar. Nggak usah paham istilah teknis dulu.</p>
+    <a class="wa-btn" href="https://wa.me/6282192401340?text=Halo%20Alrect%20Store%2C%20saya%20mau%20tanya%20soal%20layanan." target="_blank" rel="noopener" aria-label="Order via WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.116-.198.058-.371-.058-.52-.115-.148-.652-1.57-.893-2.148-.235-.572-.474-.494-.652-.503-.169-.008-.362-.01-.555-.01-.193 0-.507.072-.772.371-.265.298-1.012 1.012-1.012 2.472 0 1.46 1.036 2.872 1.181 3.051.145.178 2.08 3.294 5.194 4.47.725.28 1.29.447 1.73.572.727.199 1.39.171 1.914.165.636-.008 1.96-.802 2.237-1.577.277-.774.277-1.437.194-1.576-.083-.139-.302-.222-.6-.371zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.896 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.882-9.885 9.882zM20.465 3.528A11.78 11.78 0 0012.05 0C5.495 0 .16 5.334.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.88 11.88 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.892-11.893a11.8 11.8 0 00-3.42-8.373z"/></svg>
+      Order via WhatsApp
+    </a>
+    <span class="alt">atau lihat karya dulu di <a href="https://github.com/alrxf-dev">github.com/alrxf-dev</a></span>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Alrect Store · Lightvela</span>
+    <span><a href="https://github.com/alrxf-dev">GitHub</a> · Dibangun tanpa template</span>
+  </div>
+</footer>
+</body>
+</html>
